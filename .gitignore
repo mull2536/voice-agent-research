@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Data directories (user data, sessions, timing logs)
+data/
+recordings/
+archives/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build outputs
+dist/
+build/
+
+# Temporary files
+*.tmp
+temp/
+.cache/
+
+# Documentation (legacy/internal)
+TODO.md
+IMPLEMENTATION_PLAN.md
+MULTI_USER_SECURITY_AUDIT.md
+
+# Database migrations (keep in version control but exclude from tracking changes)
+# Note: migrations should be committed once, then not modified
+# Uncomment below if you want to exclude from tracking:
+# server/db/migrations/

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Consent - VoxAI</title>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .consent-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 700px;
+            overflow: hidden;
+        }
+
+        .consent-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo {
+            width: 80px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .consent-body {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            font-size: 24px;
+        }
+
+        .consent-text {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            line-height: 1.7;
+        }
+
+        .consent-text h3 {
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 20px 0 10px 0;
+        }
+
+        .consent-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .consent-text p {
+            color: #555;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .consent-text ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .consent-text li {
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .consent-text strong {
+            color: #333;
+        }
+
+        .checkbox-container {
+            background: #f0f4ff;
+            border: 2px solid #d0dcff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-input {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .checkbox-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .button-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .button-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .button-secondary {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .button-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #c33;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .info-box {
+            background: #fff9e6;
+            border: 1px solid #ffe999;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .info-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .consent-body {
+                padding: 25px;
+            }
+
+            .button-container {
+                flex-direction: column-reverse;
+            }
+
+            .consent-text {
+                max-height: 300px;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="consent-container">
+        <div class="consent-header">
+            <img src="assets/SMF-logo.avif" alt="SMF Logo" class="logo">
+            <h1 class="app-title">Research Consent</h1>
+        </div>
+
+        <div class="consent-body">
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="section-title">
+                <span class="section-icon">🔬</span>
+                Research Study Information
+            </div>
+
+            <div class="info-box">
+                <span class="info-icon">ℹ️</span>
+                <div class="info-text">
+                    Please read this consent form carefully. You must agree to participate in this research study to use VoxAI.
+                </div>
+            </div>
+
+            <div class="consent-text">
+                <h3>Purpose of the Study</h3>
+                <p>
+                    VoxAI is a research project designed to improve voice-based AI communication systems
+                    for individuals with Amyotrophic Lateral Sclerosis (ALS) and other conditions affecting speech.
+                    This study aims to understand how AI-powered voice assistants can enhance communication
+                    and quality of life for users with speech impairments.
+                </p>
+
+                <h3>What Data We Collect</h3>
+                <p>When you use VoxAI, we collect the following information for research purposes:</p>
+                <ul>
+                    <li><strong>Voice Interactions:</strong> Audio recordings of your voice inputs and transcriptions</li>
+                    <li><strong>AI Responses:</strong> Generated responses from the AI system, including text and synthesized speech</li>
+                    <li><strong>Usage Patterns:</strong> Session duration, frequency of use, and interaction timestamps</li>
+                    <li><strong>System Performance:</strong> Response times, error rates, and technical metrics</li>
+                    <li><strong>Contextual Data:</strong> Information you provide about people, files, memories, and conversation context</li>
+                </ul>
+
+                <h3>How Your Data Will Be Used</h3>
+                <p>
+                    Your data will be used exclusively for research purposes to improve accessibility technology.
+                    Specifically, we will:
+                </p>
+                <ul>
+                    <li>Analyze interaction patterns to improve AI response quality</li>
+                    <li>Study voice synthesis effectiveness for communication clarity</li>
+                    <li>Identify technical issues and system improvements</li>
+                    <li>Develop better voice AI models for assistive technology</li>
+                    <li>Publish anonymized findings in academic research</li>
+                </ul>
+
+                <h3>Data Privacy and Security</h3>
+                <p>We take your privacy seriously:</p>
+                <ul>
+                    <li><strong>Encryption:</strong> Your API keys and sensitive data are encrypted using industry-standard AES-256 encryption</li>
+                    <li><strong>Anonymization:</strong> Published research data will be anonymized to protect your identity</li>
+                    <li><strong>Access Control:</strong> Only authorized researchers have access to your data</li>
+                    <li><strong>Secure Storage:</strong> Data is stored on secure servers with appropriate safeguards</li>
+                    <li><strong>No Sale:</strong> Your data will never be sold to third parties</li>
+                </ul>
+
+                <h3>Your Rights</h3>
+                <p>As a research participant, you have the right to:</p>
+                <ul>
+                    <li>Access your data at any time through the research data export feature</li>
+                    <li>Request deletion of your data by contacting the research team</li>
+                    <li>Withdraw from the study at any time without penalty</li>
+                    <li>Ask questions about how your data is used</li>
+                </ul>
+
+                <h3>Voluntary Participation</h3>
+                <p>
+                    Your participation in this research study is completely voluntary. You may choose to
+                    stop using VoxAI at any time. However, to use the application, you must consent
+                    to this research data collection.
+                </p>
+
+                <h3>Questions or Concerns</h3>
+                <p>
+                    If you have questions about this research study or your rights as a participant,
+                    please contact the research team. Contact information can be found in the
+                    application settings.
+                </p>
+
+                <h3>Duration</h3>
+                <p>
+                    This consent remains in effect as long as you use VoxAI. You can review this
+                    consent form at any time through the application settings.
+                </p>
+            </div>
+
+            <div class="checkbox-container">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="consentCheckbox" class="checkbox-input">
+                    <span class="checkbox-text">
+                        <strong>I have read and understood the above information.</strong>
+                        I voluntarily agree to participate in this research study and consent to the collection,
+                        use, and storage of my interaction data as described above.
+                    </span>
+                </label>
+            </div>
+
+            <div class="button-container">
+                <button class="button button-secondary" onclick="handleDecline()">
+                    Decline
+                </button>
+                <button class="button button-primary" id="acceptButton" onclick="handleAccept()" disabled>
+                    I Agree - Continue to VoxAI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enable/disable accept button based on checkbox
+        document.getElementById('consentCheckbox').addEventListener('change', function() {
+            document.getElementById('acceptButton').disabled = !this.checked;
+        });
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').classList.remove('show');
+        }
+
+        function setLoading(button, isLoading) {
+            if (isLoading) {
+                button.disabled = true;
+                button.dataset.originalText = button.textContent;
+                button.innerHTML = '<span class="spinner"></span>' + button.dataset.originalText;
+            } else {
+                button.disabled = false;
+                button.textContent = button.dataset.originalText;
+            }
+        }
+
+        async function handleAccept() {
+            hideError();
+            const button = document.getElementById('acceptButton');
+            setLoading(button, true);
+
+            try {
+                const response = await fetch('/api/auth/consent', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ consent: true })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Consent accepted, redirect to main app
+                    window.location.href = '/index.html';
+                } else {
+                    showError(data.error || 'Failed to record consent. Please try again.');
+                    setLoading(button, false);
+                }
+            } catch (error) {
+                console.error('Consent error:', error);
+                showError('Network error. Please check your connection and try again.');
+                setLoading(button, false);
+            }
+        }
+
+        function handleDecline() {
+            if (confirm('If you decline, you will be logged out and cannot use VoxAI. Are you sure?')) {
+                // Logout and redirect to login
+                fetch('/api/auth/logout', { method: 'POST' })
+                    .then(() => {
+                        window.location.href = '/login.html';
+                    })
+                    .catch(() => {
+                        window.location.href = '/login.html';
+                    });
+            }
+        }
+
+        // Check if user is logged in
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/auth/me');
+                if (response.status === 401) {
+                    // Not authenticated, redirect to login
+                    window.location.href = '/login.html';
+                    return;
+                } else if (!response.ok) {
+                    // Other error
+                    console.error('Error checking authentication:', response.status);
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const data = await response.json();
+                if (data.user && data.user.consentGiven) {
+                    // Already gave consent, redirect to main app
+                    window.location.href = '/index.html';
+                }
+            } catch (error) {
+                // Network error, redirect to login
+                console.error('Error checking authentication:', error);
+                window.location.href = '/login.html';
+            }
+        });
+    </script>
+</body>
+</html>
