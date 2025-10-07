@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VoxAI - Login</title>
+    <title data-i18n="auth.login.title">VoxAI - Login</title>
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <script src="js/translationManager.js"></script>
     <style>
         * {
             margin: 0;
@@ -280,7 +281,7 @@
                 <img src="assets/SMF-logo.avif" alt="SMF Logo" class="logo">
             </div>
             <h1 class="app-title">VoxAI</h1>
-            <p class="app-subtitle">AI-Powered Voice Communication Assistant</p>
+            <p class="app-subtitle" data-i18n="auth.login.subtitle">AI-Powered Voice Communication Assistant</p>
         </div>
 
         <div class="login-body">
@@ -288,19 +289,20 @@
             <div class="success-message" id="successMessage"></div>
 
             <div class="tab-container">
-                <button class="tab active" onclick="switchTab('login')">Login</button>
-                <button class="tab" onclick="switchTab('register')">Register</button>
+                <button class="tab active" onclick="switchTab('login')" data-i18n="auth.login.tabLogin">Login</button>
+                <button class="tab" onclick="switchTab('register')" data-i18n="auth.login.tabRegister">Register</button>
             </div>
 
             <!-- Login Form -->
             <div class="form-container active" id="loginForm">
                 <form onsubmit="handleLogin(event)">
                     <div class="form-group">
-                        <label class="form-label" for="loginUsername">Username</label>
+                        <label class="form-label" for="loginUsername" data-i18n="auth.login.usernameLabel">Username</label>
                         <input
                             type="text"
                             id="loginUsername"
                             class="form-input"
+                            data-i18n-placeholder="auth.login.usernamePlaceholder"
                             placeholder="Enter your username"
                             required
                             autocomplete="username"
@@ -308,11 +310,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="loginPassword">Password</label>
+                        <label class="form-label" for="loginPassword" data-i18n="auth.login.passwordLabel">Password</label>
                         <input
                             type="password"
                             id="loginPassword"
                             class="form-input"
+                            data-i18n-placeholder="auth.login.passwordPlaceholder"
                             placeholder="Enter your password"
                             required
                             autocomplete="current-password"
@@ -320,10 +323,10 @@
                     </div>
 
                     <div style="text-align: right; margin-top: 8px; margin-bottom: 8px;">
-                        <a href="/forgot-password.html" class="help-link" style="font-size: 13px;">Forgot password?</a>
+                        <a href="/forgot-password.html" class="help-link" style="font-size: 13px;" data-i18n="auth.login.forgotPassword">Forgot password?</a>
                     </div>
 
-                    <button type="submit" class="submit-button" id="loginButton">
+                    <button type="submit" class="submit-button" id="loginButton" data-i18n="auth.login.signInButton">
                         Sign In
                     </button>
                 </form>
@@ -332,8 +335,8 @@
             <!-- Register Form -->
             <div class="form-container" id="registerForm">
                 <div class="info-box">
-                    <div class="info-box-title">🔬 Research Project</div>
-                    <div class="info-box-text">
+                    <div class="info-box-title" data-i18n="auth.register.researchTitle">🔬 Research Project</div>
+                    <div class="info-box-text" data-i18n="auth.register.researchText">
                         VoxAI is designed for ALS patients to communicate using voice AI.
                         Your interactions may be used for research purposes to improve accessibility technology.
                     </div>
@@ -341,11 +344,12 @@
 
                 <form onsubmit="handleRegister(event)">
                     <div class="form-group">
-                        <label class="form-label" for="registerUsername">Username</label>
+                        <label class="form-label" for="registerUsername" data-i18n="auth.register.usernameLabel">Username</label>
                         <input
                             type="text"
                             id="registerUsername"
                             class="form-input"
+                            data-i18n-placeholder="auth.register.usernamePlaceholder"
                             placeholder="Choose a username"
                             required
                             autocomplete="username"
@@ -354,11 +358,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="registerEmail">Email</label>
+                        <label class="form-label" for="registerEmail" data-i18n="auth.register.emailLabel">Email</label>
                         <input
                             type="email"
                             id="registerEmail"
                             class="form-input"
+                            data-i18n-placeholder="auth.register.emailPlaceholder"
                             placeholder="your.email@example.com"
                             required
                             autocomplete="email"
@@ -366,11 +371,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="registerPassword">Password</label>
+                        <label class="form-label" for="registerPassword" data-i18n="auth.register.passwordLabel">Password</label>
                         <input
                             type="password"
                             id="registerPassword"
                             class="form-input"
+                            data-i18n-placeholder="auth.register.passwordPlaceholder"
                             placeholder="At least 8 characters"
                             required
                             autocomplete="new-password"
@@ -381,8 +387,8 @@
                     <div class="divider"></div>
 
                     <div class="info-box">
-                        <div class="info-box-title">🔑 ElevenLabs Configuration</div>
-                        <div class="info-box-text">
+                        <div class="info-box-title" data-i18n="auth.register.elevenLabsTitle">🔑 ElevenLabs Configuration</div>
+                        <div class="info-box-text" data-i18n="auth.register.elevenLabsText">
                             You need an ElevenLabs account for voice services.
                             <a href="https://elevenlabs.io/app/voice-lab" target="_blank" class="help-link">Get your API key</a>
                             and
@@ -391,20 +397,21 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="registerElevenLabsKey">ElevenLabs API Key</label>
+                        <label class="form-label" for="registerElevenLabsKey" data-i18n="auth.register.apiKeyLabel">ElevenLabs API Key</label>
                         <input
                             type="password"
                             id="registerElevenLabsKey"
                             class="form-input"
+                            data-i18n-placeholder="auth.register.apiKeyPlaceholder"
                             placeholder="sk_..."
                             required
                         >
-                        <p class="help-text">
+                        <p class="help-text" data-i18n="auth.register.apiKeyHelp">
                             Your API key is encrypted and stored securely. After registration, you can choose your preferred voice in the Settings menu.
                         </p>
                     </div>
 
-                    <button type="submit" class="submit-button" id="registerButton">
+                    <button type="submit" class="submit-button" id="registerButton" data-i18n="auth.register.createAccountButton">
                         Create Account
                     </button>
                 </form>
@@ -529,7 +536,8 @@
                         username,
                         email,
                         password,
-                        elevenLabsApiKey
+                        elevenLabsApiKey,
+                        preferredLanguage: translationManager?.currentLanguage || navigator.language.substring(0, 2) || 'en'
                     })
                 });
 
@@ -552,8 +560,21 @@
             }
         }
 
+        // Initialize translations
+        let translationManager;
+
         // Check if already logged in
         window.addEventListener('DOMContentLoaded', async () => {
+            // Initialize translation manager
+            translationManager = new TranslationManager();
+
+            // Auto-detect browser language
+            const browserLang = navigator.language.substring(0, 2);
+            console.log('Detected browser language:', browserLang);
+
+            // Initialize with detected language
+            await translationManager.init(browserLang);
+
             try {
                 const response = await fetch('/api/auth/me');
                 if (response.ok) {

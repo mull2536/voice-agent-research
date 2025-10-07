@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research Consent - VoxAI</title>
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <script src="js/translationManager.js"></script>
     <style>
         * {
             margin: 0;
@@ -255,7 +256,7 @@
     <div class="consent-container">
         <div class="consent-header">
             <img src="assets/SMF-logo.avif" alt="SMF Logo" class="logo">
-            <h1 class="app-title">Research Consent</h1>
+            <h1 class="app-title" data-i18n="consent.title">Research Consent</h1>
         </div>
 
         <div class="consent-body">
@@ -263,83 +264,83 @@
 
             <div class="section-title">
                 <span class="section-icon">🔬</span>
-                Research Study Information
+                <span data-i18n="consent.sectionTitle">Research Study Information</span>
             </div>
 
             <div class="info-box">
                 <span class="info-icon">ℹ️</span>
-                <div class="info-text">
+                <div class="info-text" data-i18n="consent.infoNotice">
                     Please read this consent form carefully. You must agree to participate in this research study to use VoxAI.
                 </div>
             </div>
 
             <div class="consent-text">
-                <h3>Purpose of the Study</h3>
-                <p>
+                <h3 data-i18n="consent.purposeTitle">Purpose of the Study</h3>
+                <p data-i18n="consent.purposeText">
                     VoxAI is a research project designed to improve voice-based AI communication systems
                     for individuals with Amyotrophic Lateral Sclerosis (ALS) and other conditions affecting speech.
                     This study aims to understand how AI-powered voice assistants can enhance communication
                     and quality of life for users with speech impairments.
                 </p>
 
-                <h3>What Data We Collect</h3>
-                <p>When you use VoxAI, we collect the following information for research purposes:</p>
+                <h3 data-i18n="consent.dataCollectionTitle">What Data We Collect</h3>
+                <p data-i18n="consent.dataCollectionIntro">When you use VoxAI, we collect the following information for research purposes:</p>
                 <ul>
-                    <li><strong>Voice Interactions:</strong> Audio recordings of your voice inputs and transcriptions</li>
-                    <li><strong>AI Responses:</strong> Generated responses from the AI system, including text and synthesized speech</li>
-                    <li><strong>Usage Patterns:</strong> Session duration, frequency of use, and interaction timestamps</li>
-                    <li><strong>System Performance:</strong> Response times, error rates, and technical metrics</li>
-                    <li><strong>Contextual Data:</strong> Information you provide about people, files, memories, and conversation context</li>
+                    <li data-i18n="consent.dataCollectionVoice"><strong>Voice Interactions:</strong> Audio recordings of your voice inputs and transcriptions</li>
+                    <li data-i18n="consent.dataCollectionAI"><strong>AI Responses:</strong> Generated responses from the AI system, including text and synthesized speech</li>
+                    <li data-i18n="consent.dataCollectionUsage"><strong>Usage Patterns:</strong> Session duration, frequency of use, and interaction timestamps</li>
+                    <li data-i18n="consent.dataCollectionPerformance"><strong>System Performance:</strong> Response times, error rates, and technical metrics</li>
+                    <li data-i18n="consent.dataCollectionContext"><strong>Contextual Data:</strong> Information you provide about people, files, memories, and conversation context</li>
                 </ul>
 
-                <h3>How Your Data Will Be Used</h3>
-                <p>
+                <h3 data-i18n="consent.dataUsageTitle">How Your Data Will Be Used</h3>
+                <p data-i18n="consent.dataUsageIntro">
                     Your data will be used exclusively for research purposes to improve accessibility technology.
                     Specifically, we will:
                 </p>
                 <ul>
-                    <li>Analyze interaction patterns to improve AI response quality</li>
-                    <li>Study voice synthesis effectiveness for communication clarity</li>
-                    <li>Identify technical issues and system improvements</li>
-                    <li>Develop better voice AI models for assistive technology</li>
-                    <li>Publish anonymized findings in academic research</li>
+                    <li data-i18n="consent.dataUsage1">Analyze interaction patterns to improve AI response quality</li>
+                    <li data-i18n="consent.dataUsage2">Study voice synthesis effectiveness for communication clarity</li>
+                    <li data-i18n="consent.dataUsage3">Identify technical issues and system improvements</li>
+                    <li data-i18n="consent.dataUsage4">Develop better voice AI models for assistive technology</li>
+                    <li data-i18n="consent.dataUsage5">Publish anonymized findings in academic research</li>
                 </ul>
 
-                <h3>Data Privacy and Security</h3>
-                <p>We take your privacy seriously:</p>
+                <h3 data-i18n="consent.privacyTitle">Data Privacy and Security</h3>
+                <p data-i18n="consent.privacyIntro">We take your privacy seriously:</p>
                 <ul>
-                    <li><strong>Encryption:</strong> Your API keys and sensitive data are encrypted using industry-standard AES-256 encryption</li>
-                    <li><strong>Anonymization:</strong> Published research data will be anonymized to protect your identity</li>
-                    <li><strong>Access Control:</strong> Only authorized researchers have access to your data</li>
-                    <li><strong>Secure Storage:</strong> Data is stored on secure servers with appropriate safeguards</li>
-                    <li><strong>No Sale:</strong> Your data will never be sold to third parties</li>
+                    <li data-i18n="consent.privacyEncryption"><strong>Encryption:</strong> Your API keys and sensitive data are encrypted using industry-standard AES-256 encryption</li>
+                    <li data-i18n="consent.privacyAnonymization"><strong>Anonymization:</strong> Published research data will be anonymized to protect your identity</li>
+                    <li data-i18n="consent.privacyAccess"><strong>Access Control:</strong> Only authorized researchers have access to your data</li>
+                    <li data-i18n="consent.privacyStorage"><strong>Secure Storage:</strong> Data is stored on secure servers with appropriate safeguards</li>
+                    <li data-i18n="consent.privacyNoSale"><strong>No Sale:</strong> Your data will never be sold to third parties</li>
                 </ul>
 
-                <h3>Your Rights</h3>
-                <p>As a research participant, you have the right to:</p>
+                <h3 data-i18n="consent.rightsTitle">Your Rights</h3>
+                <p data-i18n="consent.rightsIntro">As a research participant, you have the right to:</p>
                 <ul>
-                    <li>Access your data at any time through the research data export feature</li>
-                    <li>Request deletion of your data by contacting the research team</li>
-                    <li>Withdraw from the study at any time without penalty</li>
-                    <li>Ask questions about how your data is used</li>
+                    <li data-i18n="consent.rights1">Access your data at any time through the research data export feature</li>
+                    <li data-i18n="consent.rights2">Request deletion of your data by contacting the research team</li>
+                    <li data-i18n="consent.rights3">Withdraw from the study at any time without penalty</li>
+                    <li data-i18n="consent.rights4">Ask questions about how your data is used</li>
                 </ul>
 
-                <h3>Voluntary Participation</h3>
-                <p>
+                <h3 data-i18n="consent.voluntaryTitle">Voluntary Participation</h3>
+                <p data-i18n="consent.voluntaryText">
                     Your participation in this research study is completely voluntary. You may choose to
                     stop using VoxAI at any time. However, to use the application, you must consent
                     to this research data collection.
                 </p>
 
-                <h3>Questions or Concerns</h3>
-                <p>
+                <h3 data-i18n="consent.questionsTitle">Questions or Concerns</h3>
+                <p data-i18n="consent.questionsText">
                     If you have questions about this research study or your rights as a participant,
                     please contact the research team. Contact information can be found in the
                     application settings.
                 </p>
 
-                <h3>Duration</h3>
-                <p>
+                <h3 data-i18n="consent.durationTitle">Duration</h3>
+                <p data-i18n="consent.durationText">
                     This consent remains in effect as long as you use VoxAI. You can review this
                     consent form at any time through the application settings.
                 </p>
@@ -348,7 +349,7 @@
             <div class="checkbox-container">
                 <label class="checkbox-label">
                     <input type="checkbox" id="consentCheckbox" class="checkbox-input">
-                    <span class="checkbox-text">
+                    <span class="checkbox-text" data-i18n="consent.checkboxText">
                         <strong>I have read and understood the above information.</strong>
                         I voluntarily agree to participate in this research study and consent to the collection,
                         use, and storage of my interaction data as described above.
@@ -357,10 +358,10 @@
             </div>
 
             <div class="button-container">
-                <button class="button button-secondary" onclick="handleDecline()">
+                <button class="button button-secondary" onclick="handleDecline()" data-i18n="consent.declineButton">
                     Decline
                 </button>
-                <button class="button button-primary" id="acceptButton" onclick="handleAccept()" disabled>
+                <button class="button button-primary" id="acceptButton" onclick="handleAccept()" disabled data-i18n="consent.acceptButton">
                     I Agree - Continue to VoxAI
                 </button>
             </div>
@@ -425,7 +426,8 @@
         }
 
         function handleDecline() {
-            if (confirm('If you decline, you will be logged out and cannot use VoxAI. Are you sure?')) {
+            const confirmMessage = window.translationManager?.translations?.consent?.declineConfirm || 'If you decline, you will be logged out and cannot use VoxAI. Are you sure?';
+            if (confirm(confirmMessage)) {
                 // Logout and redirect to login
                 fetch('/api/auth/logout', { method: 'POST' })
                     .then(() => {
@@ -439,6 +441,11 @@
 
         // Check if user is logged in
         window.addEventListener('DOMContentLoaded', async () => {
+            // Initialize translations
+            const translationManager = new TranslationManager();
+            window.translationManager = translationManager;
+            await translationManager.init();
+
             try {
                 const response = await fetch('/api/auth/me');
                 if (response.status === 401) {

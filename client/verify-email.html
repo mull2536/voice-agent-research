@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VoxAI - Email Verification</title>
+    <title data-i18n="auth.verifyEmail.title">VoxAI - Email Verification</title>
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <script src="js/translationManager.js"></script>
     <style>
         * {
             margin: 0;
@@ -164,37 +165,46 @@
             <div class="logo-container">
                 <img src="assets/SMF-logo.avif" alt="SMF Logo" class="logo">
             </div>
-            <h1 class="title">Email Verification</h1>
-            <p class="subtitle">Verifying your email address</p>
+            <h1 class="title" data-i18n="auth.verifyEmail.title">Email Verification</h1>
+            <p class="subtitle" data-i18n="auth.verifyEmail.subtitle">Verifying your email address</p>
         </div>
 
         <div class="body">
             <div id="loadingState">
                 <div class="spinner"></div>
-                <p class="status-message">Verifying your email address...</p>
+                <p class="status-message" data-i18n="auth.verifyEmail.loading">Verifying your email address...</p>
             </div>
 
             <div id="successState" style="display: none;">
                 <div class="status-icon">✅</div>
                 <div class="success-message">
-                    <strong>Email verified successfully!</strong><br>
-                    Your account is now active. You can log in to start using VoxAI.
+                    <strong data-i18n="auth.verifyEmail.successTitle">Email verified successfully!</strong><br>
+                    <span data-i18n="auth.verifyEmail.successText">Your account is now active. You can log in to start using VoxAI.</span>
                 </div>
-                <a href="/login.html" class="login-button">Go to Login</a>
+                <a href="/login.html" class="login-button" data-i18n="auth.verifyEmail.goToLogin">Go to Login</a>
             </div>
 
             <div id="errorState" style="display: none;">
                 <div class="status-icon">❌</div>
                 <div class="error-message" id="errorDetails"></div>
-                <p class="status-message">
+                <p class="status-message" data-i18n="auth.verifyEmail.errorText">
                     The verification link may be invalid or expired. Please contact support or try registering again.
                 </p>
-                <a href="/login.html" class="login-button">Back to Login</a>
+                <a href="/login.html" class="login-button" data-i18n="auth.verifyEmail.goToLogin">Back to Login</a>
             </div>
         </div>
     </div>
 
     <script>
+        // Initialize translations
+        window.addEventListener('DOMContentLoaded', async () => {
+            const translationManager = new TranslationManager();
+            await translationManager.init();
+
+            // Verify email after translations are loaded
+            await verifyEmail();
+        });
+
         async function verifyEmail() {
             // Get token from URL query parameter
             const urlParams = new URLSearchParams(window.location.search);
@@ -239,9 +249,6 @@
             document.getElementById('errorState').style.display = 'block';
             document.getElementById('errorDetails').textContent = message;
         }
-
-        // Verify email on page load
-        window.addEventListener('DOMContentLoaded', verifyEmail);
     </script>
 </body>
 </html>

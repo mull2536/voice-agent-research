@@ -40,13 +40,13 @@
                                 <line x1="12" y1="9" x2="12" y2="13"></line>
                                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
                             </svg>
-                            <span>Withdraw Consent</span>
+                            <span data-i18n="userMenu.withdrawConsent">Withdraw Consent</span>
                         </button>
                         <button class="user-menu-item" id="view-conversations-btn">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                             </svg>
-                            <span>View Conversations</span>
+                            <span data-i18n="userMenu.viewConversations">View Conversations</span>
                         </button>
                         <div class="user-menu-divider"></div>
                         <button class="user-menu-item logout-item" id="logout-menu-btn">
@@ -55,7 +55,7 @@
                                 <polyline points="16 17 21 12 16 7"></polyline>
                                 <line x1="21" y1="12" x2="9" y2="12"></line>
                             </svg>
-                            <span>Logout</span>
+                            <span data-i18n="userMenu.logout">Logout</span>
                         </button>
                     </div>
                 </div>
@@ -960,7 +960,7 @@
         <div id="conversations-modal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2>Conversation History</h2>
+                    <h2 data-i18n="conversations.title">Conversation History</h2>
                     <div class="header-actions">
                         <button class="btn-delete-all-header" onclick="deleteAllConversations()" title="Delete all conversations">
                             <img src="assets/trash.ico" alt="Delete all" class="delete-icon-white">
@@ -971,7 +971,7 @@
 
                 <div class="modal-body">
                     <div id="conversations-list" class="conversations-list">
-                        <p class="loading-message">Loading conversations...</p>
+                        <p class="loading-message" data-i18n="conversations.loading">Loading conversations...</p>
                     </div>
                 </div>
             </div>
@@ -981,7 +981,7 @@
         <div id="conversation-detail-modal" class="modal conversation-modal">
             <div class="modal-content conversation-modal-content">
                 <div class="modal-header">
-                    <h2 id="conversation-person-name">Conversation</h2>
+                    <h2 id="conversation-person-name" data-i18n="conversationDetail.title">Conversation</h2>
                     <button class="close-btn" id="close-conversation-detail-modal">&times;</button>
                 </div>
 
@@ -990,7 +990,7 @@
                         <!-- Metadata rendered here -->
                     </div>
                     <div id="conversation-exchanges" class="conversation-exchanges">
-                        <p class="loading-message">Loading conversation...</p>
+                        <p class="loading-message" data-i18n="conversationDetail.loading">Loading conversation...</p>
                     </div>
                 </div>
             </div>

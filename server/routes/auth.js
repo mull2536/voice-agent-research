@@ -19,7 +19,7 @@ const router = express.Router();
  */
 router.post('/register', ensureNotAuthenticated, async (req, res) => {
   try {
-    const { username, email, password, elevenLabsApiKey, elevenLabsVoiceId } = req.body;
+    const { username, email, password, elevenLabsApiKey, elevenLabsVoiceId, preferredLanguage } = req.body;
 
     // Validate input (voiceId is now optional - can be set in settings later)
     if (!username || !email || !password || !elevenLabsApiKey) {
@@ -46,6 +46,10 @@ router.post('/register', ensureNotAuthenticated, async (req, res) => {
       });
     }
 
+    // Validate and sanitize preferred language
+    const supportedLanguages = ['en', 'nl', 'es', 'de', 'fr', 'it', 'pt', 'pl', 'ro', 'bg', 'cs', 'da', 'el', 'fi', 'sv', 'hr', 'sk', 'ru', 'uk', 'ar', 'hi', 'ja', 'ko', 'zh', 'ta', 'id', 'tl', 'ms', 'tr'];
+    const userLanguage = (preferredLanguage && supportedLanguages.includes(preferredLanguage)) ? preferredLanguage : 'en';
+
     // Create user (voiceId is optional, defaults to null)
     const user = await User.createUser({
       username,
@@ -55,11 +59,30 @@ router.post('/register', ensureNotAuthenticated, async (req, res) => {
       elevenLabsVoiceId: elevenLabsVoiceId || null
     });
 
-    // Generate and send email verification (COMMENTED OUT - see email.js)
+    // Create initial user settings with preferred language
+    try {
+      const supabase = require('../db/supabase');
+      await supabase
+        .from('user_settings')
+        .insert({
+          user_id: user.id,
+          settings: {
+            system: {
+              defaultLanguage: userLanguage
+            }
+          }
+        });
+      logger.info(`User settings created for ${user.id} with language ${userLanguage}`);
+    } catch (settingsError) {
+      logger.error('Failed to create user settings:', settingsError);
+      // Don't fail registration if settings creation fails
+    }
+
+    // Generate and send email verification in user's preferred language
     try {
       const verificationToken = await User.generateEmailVerificationToken(user.id);
-      await emailService.sendVerificationEmail(email, username, verificationToken);
-      logger.info(`Verification email sent to ${email}`);
+      await emailService.sendVerificationEmail(email, username, verificationToken, userLanguage);
+      logger.info(`Verification email sent to ${email} in ${userLanguage}`);
     } catch (emailError) {
       logger.error('Failed to send verification email:', emailError);
       // Don't fail registration if email fails
@@ -436,10 +459,27 @@ router.post('/forgot-password', ensureNotAuthenticated, async (req, res) => {
     const result = await User.generatePasswordResetToken(email);
 
     if (result) {
-      // Send reset email (COMMENTED OUT - see email.js)
+      // Fetch user's language preference from settings
+      let userLanguage = 'en'; // Default to English
       try {
-        await emailService.sendPasswordResetEmail(result.user.email, result.user.username, result.token);
-        logger.info(`Password reset email sent to ${email}`);
+        const supabase = require('../db/supabase');
+        const { data: settings } = await supabase
+          .from('user_settings')
+          .select('settings')
+          .eq('user_id', result.user.id)
+          .single();
+
+        if (settings && settings.settings && settings.settings.system && settings.settings.system.defaultLanguage) {
+          userLanguage = settings.settings.system.defaultLanguage;
+        }
+      } catch (settingsError) {
+        logger.warn(`Could not fetch language settings for user ${result.user.id}, using default language`);
+      }
+
+      // Send reset email in user's preferred language
+      try {
+        await emailService.sendPasswordResetEmail(result.user.email, result.user.username, result.token, userLanguage);
+        logger.info(`Password reset email sent to ${email} in ${userLanguage}`);
       } catch (emailError) {
         logger.error('Failed to send password reset email:', emailError);
         throw new Error('Failed to send reset email');

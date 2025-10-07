@@ -16,9 +16,53 @@
 
 const nodemailer = require('nodemailer');
 const logger = require('../utils/logger');
+const translations = require('../../client/translations.json');
 
 // COMMENT OUT THIS LINE TO ENABLE EMAIL FUNCTIONALITY
 const EMAIL_DISABLED = false;
+
+// Supported languages - fallback to English if not supported
+const SUPPORTED_LANGUAGES = ['en', 'nl', 'es', 'de', 'fr', 'it', 'pt', 'pl', 'ro', 'bg', 'cs', 'da', 'el', 'fi', 'sv', 'hr', 'sk', 'ru', 'uk', 'ar', 'hi', 'ja', 'ko', 'zh', 'ta', 'id', 'tl', 'ms', 'tr'];
+
+/**
+ * Get translated text with placeholder replacement
+ * @param {string} language - Language code (e.g., 'en', 'es')
+ * @param {string} path - Path to translation (e.g., 'email.verification.subject')
+ * @param {object} placeholders - Object with placeholder values (e.g., {username: 'John'})
+ * @returns {string} Translated text with replaced placeholders
+ */
+function getTranslatedText(language, path, placeholders = {}) {
+    // Fallback to English if language not supported
+    const lang = SUPPORTED_LANGUAGES.includes(language) ? language : 'en';
+
+    // Navigate through the translation object using the path
+    const keys = path.split('.');
+    let text = translations[lang];
+
+    for (const key of keys) {
+        if (text && text[key] !== undefined) {
+            text = text[key];
+        } else {
+            // Fallback to English if path not found
+            logger.warn(`Translation not found for ${path} in ${lang}, falling back to English`);
+            text = translations.en;
+            for (const k of keys) {
+                text = text[k];
+            }
+            break;
+        }
+    }
+
+    // Replace placeholders in the text
+    if (typeof text === 'string' && placeholders) {
+        Object.keys(placeholders).forEach(key => {
+            const placeholder = `{{${key}}}`;
+            text = text.replace(new RegExp(placeholder, 'g'), placeholders[key]);
+        });
+    }
+
+    return text;
+}
 
 class EmailService {
     constructor() {
@@ -56,20 +100,33 @@ class EmailService {
 
     /**
      * Send email verification link
+     * @param {string} email - Recipient email address
+     * @param {string} username - User's username
+     * @param {string} verificationToken - Verification token
+     * @param {string} language - Language code (default: 'en')
      */
-    async sendVerificationEmail(email, username, verificationToken) {
+    async sendVerificationEmail(email, username, verificationToken, language = 'en') {
         if (EMAIL_DISABLED || !this.transporter) {
-            logger.info(`[EMAIL DISABLED] Would send verification email to ${email}`);
+            logger.info(`[EMAIL DISABLED] Would send verification email to ${email} in ${language}`);
             logger.info(`Verification link: ${process.env.BASE_URL || 'http://localhost:5080'}/verify-email.html?token=${verificationToken}`);
             return { success: true, disabled: true };
         }
 
         const verificationLink = `${process.env.BASE_URL || 'http://localhost:5080'}/verify-email.html?token=${verificationToken}`;
 
+        // Get translated text
+        const subject = getTranslatedText(language, 'email.verification.subject');
+        const title = getTranslatedText(language, 'email.verification.title');
+        const greeting = getTranslatedText(language, 'email.verification.greeting', { username });
+        const body = getTranslatedText(language, 'email.verification.body');
+        const buttonText = getTranslatedText(language, 'email.verification.buttonText');
+        const linkText = getTranslatedText(language, 'email.verification.linkText');
+        const footer = getTranslatedText(language, 'email.verification.footer');
+
         const mailOptions = {
             from: `"${process.env.EMAIL_FROM_NAME || 'VoxAI'}" <${process.env.EMAIL_USER}>`,
             to: email,
-            subject: 'Verify Your Email - VoxAI',
+            subject: subject,
             html: `
                 <!DOCTYPE html>
                 <html>
@@ -79,22 +136,22 @@ class EmailService {
                 </head>
                 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
                     <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
-                        <h1 style="color: white; margin: 0;">Welcome to VoxAI</h1>
+                        <h1 style="color: white; margin: 0;">${title}</h1>
                     </div>
 
                     <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;">
-                        <h2 style="color: #667eea;">Hello ${username}!</h2>
+                        <h2 style="color: #667eea;">${greeting}</h2>
 
-                        <p>Thank you for registering with VoxAI. To complete your registration and start using our voice agent platform, please verify your email address.</p>
+                        <p>${body}</p>
 
                         <div style="text-align: center; margin: 30px 0;">
                             <a href="${verificationLink}"
                                style="background: #667eea; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
-                                Verify Email Address
+                                ${buttonText}
                             </a>
                         </div>
 
-                        <p style="color: #666; font-size: 14px;">Or copy and paste this link into your browser:</p>
+                        <p style="color: #666; font-size: 14px;">${linkText}</p>
                         <p style="background: white; padding: 10px; border: 1px solid #ddd; border-radius: 5px; word-break: break-all; font-size: 12px;">
                             ${verificationLink}
                         </p>
@@ -102,7 +159,7 @@ class EmailService {
                         <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;">
 
                         <p style="color: #999; font-size: 12px; text-align: center;">
-                            If you didn't create an account with VoxAI, please ignore this email.
+                            ${footer}
                         </p>
                     </div>
                 </body>
@@ -112,7 +169,7 @@ class EmailService {
 
         try {
             const info = await this.transporter.sendMail(mailOptions);
-            logger.info(`Verification email sent to ${email}: ${info.messageId}`);
+            logger.info(`Verification email sent to ${email} in ${language}: ${info.messageId}`);
             return { success: true, messageId: info.messageId };
         } catch (error) {
             logger.error('Failed to send verification email:', error);
@@ -122,20 +179,35 @@ class EmailService {
 
     /**
      * Send password reset link
+     * @param {string} email - Recipient email address
+     * @param {string} username - User's username
+     * @param {string} resetToken - Password reset token
+     * @param {string} language - Language code (default: 'en')
      */
-    async sendPasswordResetEmail(email, username, resetToken) {
+    async sendPasswordResetEmail(email, username, resetToken, language = 'en') {
         if (EMAIL_DISABLED || !this.transporter) {
-            logger.info(`[EMAIL DISABLED] Would send password reset email to ${email}`);
+            logger.info(`[EMAIL DISABLED] Would send password reset email to ${email} in ${language}`);
             logger.info(`Reset link: ${process.env.BASE_URL || 'http://localhost:5080'}/reset-password.html?token=${resetToken}`);
             return { success: true, disabled: true };
         }
 
         const resetLink = `${process.env.BASE_URL || 'http://localhost:5080'}/reset-password.html?token=${resetToken}`;
 
+        // Get translated text
+        const subject = getTranslatedText(language, 'email.passwordReset.subject');
+        const title = getTranslatedText(language, 'email.passwordReset.title');
+        const greeting = getTranslatedText(language, 'email.passwordReset.greeting', { username });
+        const body = getTranslatedText(language, 'email.passwordReset.body');
+        const buttonText = getTranslatedText(language, 'email.passwordReset.buttonText');
+        const linkText = getTranslatedText(language, 'email.passwordReset.linkText');
+        const warningTitle = getTranslatedText(language, 'email.passwordReset.warningTitle');
+        const warningText = getTranslatedText(language, 'email.passwordReset.warningText');
+        const footer = getTranslatedText(language, 'email.passwordReset.footer');
+
         const mailOptions = {
             from: `"${process.env.EMAIL_FROM_NAME || 'VoxAI'}" <${process.env.EMAIL_USER}>`,
             to: email,
-            subject: 'Reset Your Password - VoxAI',
+            subject: subject,
             html: `
                 <!DOCTYPE html>
                 <html>
@@ -145,34 +217,34 @@ class EmailService {
                 </head>
                 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
                     <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
-                        <h1 style="color: white; margin: 0;">Password Reset Request</h1>
+                        <h1 style="color: white; margin: 0;">${title}</h1>
                     </div>
 
                     <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;">
-                        <h2 style="color: #667eea;">Hello ${username}!</h2>
+                        <h2 style="color: #667eea;">${greeting}</h2>
 
-                        <p>We received a request to reset your password for your VoxAI account. Click the button below to create a new password.</p>
+                        <p>${body}</p>
 
                         <div style="text-align: center; margin: 30px 0;">
                             <a href="${resetLink}"
                                style="background: #667eea; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
-                                Reset Password
+                                ${buttonText}
                             </a>
                         </div>
 
-                        <p style="color: #666; font-size: 14px;">Or copy and paste this link into your browser:</p>
+                        <p style="color: #666; font-size: 14px;">${linkText}</p>
                         <p style="background: white; padding: 10px; border: 1px solid #ddd; border-radius: 5px; word-break: break-all; font-size: 12px;">
                             ${resetLink}
                         </p>
 
                         <p style="background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 20px 0;">
-                            <strong>⚠️ Security Notice:</strong> This link will expire in 1 hour. If you didn't request a password reset, please ignore this email and your password will remain unchanged.
+                            <strong>${warningTitle}</strong> ${warningText}
                         </p>
 
                         <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;">
 
                         <p style="color: #999; font-size: 12px; text-align: center;">
-                            If you didn't request a password reset, please contact support immediately.
+                            ${footer}
                         </p>
                     </div>
                 </body>
@@ -182,7 +254,7 @@ class EmailService {
 
         try {
             const info = await this.transporter.sendMail(mailOptions);
-            logger.info(`Password reset email sent to ${email}: ${info.messageId}`);
+            logger.info(`Password reset email sent to ${email} in ${language}: ${info.messageId}`);
             return { success: true, messageId: info.messageId };
         } catch (error) {
             logger.error('Failed to send password reset email:', error);
