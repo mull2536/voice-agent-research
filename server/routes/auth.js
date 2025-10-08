@@ -96,7 +96,7 @@ router.post('/register', ensureNotAuthenticated, async (req, res) => {
         username: user.username,
         email: user.email
       },
-      redirectTo: '/consent.html' // Redirect to consent page
+      redirectTo: '/consent.html' // Redirect to beta testing agreement page
     });
   } catch (error) {
     console.error('Registration error:', error);
@@ -143,7 +143,7 @@ router.post('/login', ensureNotAuthenticated, (req, res, next) => {
         });
       }
 
-      // Check if consent is given
+      // Check if beta agreement is accepted
       const redirectTo = user.consentGiven ? '/' : '/consent.html';
 
       res.json({
@@ -288,7 +288,7 @@ router.put('/elevenlabs-key', ensureAuthenticated, async (req, res) => {
 
 /**
  * POST /api/auth/consent
- * Record user consent
+ * Record beta testing agreement acceptance
  */
 router.post('/consent', ensureAuthenticated, async (req, res) => {
   try {
@@ -299,15 +299,15 @@ router.post('/consent', ensureAuthenticated, async (req, res) => {
 
     res.json({
       success: true,
-      message: 'Consent recorded successfully',
+      message: 'Beta testing agreement accepted successfully',
       redirectTo: '/'
     });
   } catch (error) {
-    console.error('Consent error:', error);
+    console.error('Beta agreement error:', error);
 
     res.status(500).json({
       success: false,
-      error: 'Failed to record consent'
+      error: 'Failed to record beta agreement'
     });
   }
 });
